@@ -1,0 +1,214 @@
+<!DOCTYPE html>  
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore Puri & Digha</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom right, #dbefff, #a7d7c5);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: linear-gradient(to right, #0077b6, #023e8a);
+      color: white;
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 2.5rem;
+      font-weight: bold;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      animation: slideDown 1s ease-out;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background-color: #f0faff;
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.2);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 16px;
+      max-height: 200px;
+      object-fit: cover;
+    }
+
+    .card h2 {
+      margin: 1rem 0 0.5rem;
+      color: #00796b;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 1rem;
+      background-color: #0288d1;
+      color: white;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #01579b;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 100;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(6px);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background-color: white;
+      padding: 2rem;
+      max-width: 600px;
+      border-radius: 14px;
+      text-align: center;
+      position: relative;
+      animation: zoomIn 0.3s ease;
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 1.5rem;
+      color: #333;
+      cursor: pointer;
+    }
+
+    .back-btn-bottom {
+      display: block;
+      width: fit-content;
+      margin: 3rem auto 1rem;
+      padding: 10px 20px;
+      background-color: #0077b6;
+      color: white;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      text-decoration: none;
+    }
+
+    .back-btn-bottom:hover {
+      background-color: #EEE;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      background: #0774cd;
+      font-size: 1rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header data-aos="fade-down">Explore Puri & Digha 🌊</header>
+
+  <div class="container">
+    <div class="card" data-aos="fade-up">
+      <img src="imagess/image9.jpg" alt="Puri Beach">
+      <h2>Puri</h2>
+      <p>Spiritual and scenic, Puri is home to the Jagannath Temple and golden beaches. It blends devotion with sea breeze serenity.</p>
+      <button class="btn" onclick="openModal('modalPuri')">Learn More</button>
+    </div>
+
+    <div class="card" data-aos="fade-up" data-aos-delay="200">
+      <img src="imagess/image10.jpg" alt="Digha Beach">
+      <h2>Digha</h2>
+      <p>A popular seaside escape in West Bengal known for its long shorelines, fresh seafood, and family-friendly atmosphere.</p>
+      <button class="btn" onclick="openModal('modalDigha')">Learn More</button>
+    </div>
+  </div>
+
+  <!-- Puri Modal -->
+  <div id="modalPuri" class="modal" onclick="outsideClick(event)">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modalPuri')">&times;</span>
+      <h3>Puri Highlights</h3>
+      <p><strong>Culture:</strong> Sacred city for Hindus, host to the world-famous Rath Yatra.</p>
+      <p><strong>Top Attractions:</strong> Jagannath Temple, Puri Beach, Chilika Lake, Gundicha Temple.</p>
+      <p><strong>Vibes:</strong> Spiritual, festive, and ocean-kissed.</p>
+    </div>
+  </div>
+
+  <!-- Digha Modal -->
+  <div id="modalDigha" class="modal" onclick="outsideClick(event)">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modalDigha')">&times;</span>
+      <h3>Digha Highlights</h3>
+      <p><strong>Culture:</strong> Laid-back Bengali beach vibe, ideal for picnics and peaceful sunsets.</p>
+      <p><strong>Top Attractions:</strong> New Digha Beach, Science Centre, Amarabati Park, Marine Aquarium.</p>
+      <p><strong>Vibes:</strong> Budget-friendly, breezy, and great for weekend escapes.</p>
+    </div>
+  </div>
+
+  <!-- Back Button at Bottom -->
+  <a href="javascript:history.back()" class="back-btn-bottom">← Go Back</a>
+
+  <footer data-aos="fade-up">Made with ❤️ to highlight India's eastern seaside wonders.</footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init();
+
+    function openModal(id) {
+      document.getElementById(id).style.display = "flex";
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = "none";
+    }
+
+    function outsideClick(e) {
+      if (e.target.classList.contains("modal")) {
+        e.target.style.display = "none";
+      }
+    }
+  </script>
+</body>
+</html>

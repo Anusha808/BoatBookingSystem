@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Boat Booking Contact</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #0a0a0a;
+      color: #f0f0f0;
+    }
+
+    header {
+      height: 100vh;
+      background: linear-gradient(-45deg, #000814, #001d3d, #003566, #001233);
+      background-size: 400% 400%;
+      animation: gradientShift 10s ease infinite;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+      color: #fff;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    header h1 {
+      font-size: 3rem;
+      animation: fadeInDown 1s ease-out forwards;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      margin-top: 15px;
+      max-width: 600px;
+      animation: fadeInUp 1.2s ease-out forwards;
+    }
+
+    @keyframes fadeInDown {
+      0% { opacity: 0; transform: translateY(-30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .contact-section {
+      background-color: #000814;
+      padding: 60px 20px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .contact-card {
+      background: #001d3d;
+      border-radius: 16px;
+      padding: 30px 25px;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      width: 300px;
+      color: #f8f9fa;
+      position: relative;
+      overflow: hidden;
+      animation: bounceIn 1s ease forwards;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 255, 255, 0.3);
+    }
+
+    .contact-card ion-icon {
+      font-size: 42px;
+      background: #00cfff;
+      padding: 12px;
+      border-radius: 50%;
+      color: #fff;
+    }
+
+    .contact-text h4 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #00cfff;
+    }
+
+    .contact-text p {
+      font-size: 15px;
+      color: #d6e4f0;
+      line-height: 1.4;
+    }
+
+    @keyframes bounceIn {
+      0% {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+      60% {
+        transform: scale(1.05);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    .back-button {
+      display: block;
+      margin: 40px auto;
+      padding: 10px 25px;
+      font-size: 1rem;
+      background-color: #00cfff;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 255, 255, 0.3);
+      transition: background-color 0.3s, transform 0.3s;
+    }
+
+    .back-button:hover {
+      background-color: #009ecf;
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2.2rem;
+      }
+
+      .contact-card {
+        width: 100%;
+        max-width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Get in Touch</h1>
+    <p>We’re here to help with your boat booking needs. Reach us anytime!</p>
+  </header>
+
+  <section class="contact-section">
+    <div class="contact-card">
+      <ion-icon name="location-outline"></ion-icon>
+      <div class="contact-text">
+        <h4><a href="http://www.maplandia.com/india/karnataka/dharwad/dharwad/" style="color:white;">Address</a></h4>
+        <p>Opposite of Chigari Bus Stand, Dharwad, Karnataka, India</p>
+      </div>
+    </div>
+
+    <div class="contact-card">
+      <ion-icon name="call-outline"></ion-icon>
+      <div class="contact-text">
+        <h4>Call Us</h4>
+        <p><a href="tel:8904170242" style="color:white">8904170242</a><br>Mon - Sat, 9AM - 6PM</p>
+      </div>
+    </div>
+
+    <div class="contact-card">
+      <ion-icon name="mail-outline"></ion-icon>
+      <div class="contact-text">
+        <h4>Email</h4>
+        <p><a href="mailto:ab@gmail.com" style="color:white">ab@gmail.com</a><br>We reply within 24 hours</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Back Button -->
+  <button class="back-button" onclick="goBack()">Back</button>
+
+  <!-- Ionicons -->
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+  <script>
+    function goBack() {
+      window.location.href = "contact.html"; 
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+/* Reset and basics */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #000;
+  color: white;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Header background with overlay */
+header {
+  position: relative;
+  height: 110vh;
+  background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.3)),
+              url('images/img11.jpg') no-repeat center/cover;
+}
+
+/* Navigation bar */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 40px;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* Logo */
+.logo h6 {
+  font-size: 1.8em;
+  color: #00cfff;
+  letter-spacing: 2px;
+  user-select: none;
+  font-weight: 700;
+}
+
+/* Menu */
+.menu {
+  display: flex;
+  gap: 30px;
+}
+
+.menu a {
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 500;
+  position: relative;
+  padding: 8px 0;
+  transition: color 0.3s ease;
+  user-select: none;
+}
+
+.menu a:hover {
+  color: #00cfff;
+}
+
+.menu a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 3px;
+  background: #00cfff;
+  left: 0;
+  bottom: -4px;
+  transition: width 0.3s ease;
+  border-radius: 2px;
+}
+
+.menu a:hover::after {
+  width: 100%;
+}
+
+/* Header text section */
+.h-txt {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 650px;
+  text-align: center;
+  color: white;
+  user-select: none;
+  z-index: 5;
+}
+
+.h-txt span {
+  display: block;
+  font-size: 1.2em;
+  letter-spacing: 5px;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.h-txt h1 {
+  font-size: 3.8em;
+  margin-bottom: 25px;
+  font-weight: 700;
+  text-shadow: 0 0 15px #00cfff;
+}
+
+.h-txt a {
+  display: inline-block;
+  background: #00bbff;
+  color: white;
+  padding: 12px 30px;
+  font-size: 18px;
+  letter-spacing: 2px;
+  border-radius: 5px;
+  text-decoration: none;
+  transition: all 0.4s ease;
+  font-weight: 600;
+}
+
+.h-txt a:hover {
+  background: transparent;
+  border: 2px solid #00bbff;
+  color: #00bbff;
+}
+
+/* Main container below header */
+main {
+  max-width: 1100px;
+  margin: 60px auto 40px;
+  padding: 0 20px;
+}
+
+/* Flex container for image and text */
+.container {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  background: rgba(0, 187, 255, 0.15);
+  border-radius: 10px;
+  padding: 30px;
+  box-shadow: 0 0 15px rgba(0, 187, 255, 0.5);
+  color: white;
+}
+
+/* Image styling */
+.images {
+  width: 700px;
+  height: 450px;
+  border-radius: 15px;
+  object-fit: cover;
+  box-shadow: 0 0 20px #00bbff88;
+  user-select: none;
+}
+
+/* Text next to image */
+.text {
+  flex: 1;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+/* Buttons container */
+.button {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
+/* Buttons style */
+.button button {
+  background: linear-gradient(90deg, #00cfff, #007acc);
+  border: none;
+  border-radius: 12px;
+  color: white;
+  padding: 14px 40px;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+  user-select: none;
+}
+
+.button button:hover {
+  background-color: #004f73;
+  box-shadow: 0 0 12px #00bbff;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column;
+  }
+  .images {
+    width: 100%;
+    height: auto;
+  }
+  .text {
+    font-size: 1rem;
+    margin-top: 20px;
+  }
+  nav {
+    padding: 0 20px;
+  }
+  .menu {
+    gap: 15px;
+  }
+  .menu a {
+    font-size: 16px;
+  }
+  .h-txt h1 {
+    font-size: 2.5em;
+  }
+}

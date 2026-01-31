@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore Pondicherry & Odisha</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom right, #dbefff, #a7d7c5);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: linear-gradient(to right, #0077b6, #023e8a);
+      color: white;
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 2.5rem;
+      font-weight: bold;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      animation: slideDown 1s ease-out;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background-color: #f0faff;
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.2);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 16px;
+      max-height: 200px;
+      object-fit: cover;
+    }
+
+    .card h2 {
+      margin: 1rem 0 0.5rem;
+      color: #00796b;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 1rem;
+      background-color: #0288d1;
+      color: white;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #01579b;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 100;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(6px);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background-color: white;
+      padding: 2rem;
+      max-width: 600px;
+      border-radius: 14px;
+      text-align: center;
+      position: relative;
+      animation: zoomIn 0.3s ease;
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 1.5rem;
+      color: #333;
+      cursor: pointer;
+    }
+
+    .back-button {
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .back-button button {
+      padding: 10px 24px;
+      background-color: #023e8a;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .back-button button:hover {
+      background-color: #0077b6;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      background: #dbefff;
+      font-size: 1rem;
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header data-aos="fade-down">Explore Pondicherry & Odisha ✨</header>
+
+  <div class="container">
+    <div class="card" data-aos="fade-up">
+      <img src="imagess/image5.jpg" alt="Pondicherry Beach">
+      <h2>Pondicherry</h2>
+      <p>French-inspired coastal charm with spiritual retreats, colorful streets, and quiet beaches. A blend of yoga, croissants, and calm sea.</p>
+      <button class="btn" onclick="openModal('modalPondicherry')">Learn More</button>
+    </div>
+
+    <div class="card" data-aos="fade-up" data-aos-delay="200">
+      <img src="imagess/image6.jpg" alt="Odisha Beach">
+      <h2>Odisha</h2>
+      <p>Spiritual and scenic, Odisha offers temples like Konark, golden beaches in Puri, vibrant tribal culture, and coastal beauty.</p>
+      <button class="btn" onclick="openModal('modalOdisha')">Learn More</button>
+    </div>
+  </div>
+
+  <!-- Pondicherry Modal -->
+  <div id="modalPondicherry" class="modal" onclick="outsideClick(event)">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modalPondicherry')">&times;</span>
+      <h3>Pondicherry Highlights</h3>
+      <p><strong>Culture:</strong> French colonial heritage, Tamil temples, yoga ashrams.</p>
+      <p><strong>Top Spots:</strong> Promenade Beach, Auroville, Sri Aurobindo Ashram, White Town.</p>
+      <p><strong>Vibes:</strong> Calm cafes, pastel streets, and peace by the sea.</p>
+    </div>
+  </div>
+
+  <!-- Odisha Modal -->
+  <div id="modalOdisha" class="modal" onclick="outsideClick(event)">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modalOdisha')">&times;</span>
+      <h3>Odisha Highlights</h3>
+      <p><strong>Culture:</strong> Classical dance (Odissi), rich tribal heritage, festivals like Rath Yatra.</p>
+      <p><strong>Top Spots:</strong> Puri Beach, Konark Sun Temple, Chilika Lake, Jagannath Temple.</p>
+      <p><strong>Vibes:</strong> Spiritual, scenic, and soulful by the bay.</p>
+    </div>
+  </div>
+
+  <!-- Back Button -->
+  <div class="back-button">
+    <button onclick="goBack()">🔙 Back</button>
+  </div>
+
+  <footer data-aos="fade-up">
+    Made with ❤️ to showcase India’s eastern and southern coastal wonders.
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init();
+
+    function openModal(id) {
+      document.getElementById(id).style.display = "flex";
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = "none";
+    }
+
+    function outsideClick(e) {
+      if (e.target.classList.contains("modal")) {
+        e.target.style.display = "none";
+      }
+    }
+
+    function goBack() {
+      // You can change this to a specific page, e.g., "service1.html"
+      window.history.back();
+    }
+  </script>
+</body>
+</html>

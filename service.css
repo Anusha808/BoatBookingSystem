@@ -1,0 +1,113 @@
+body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0c0c0c;
+            color: white;
+        }
+
+        header {
+            
+            
+        }
+
+        nav {
+  position: fixed;           
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: rgba(0, 0, 0, 0.4);  
+  backdrop-filter: blur(8px);       /* blur effect for glass look */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 40px;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+        .logo h6 {
+            font-size: 1.8rem;
+            color: #00ffff;
+            text-shadow: 0 0 10px #00ffff77;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: white;
+            margin: 0 15px;
+            position: relative;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .menu a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0;
+            height: 2px;
+            background-color: #00ffff;
+            transition: width 0.3s;
+        }
+
+        .menu a:hover::after {
+            width: 100%;
+        }
+
+        .img {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-top: 120px; 
+    margin-bottom: 40px;
+}
+
+
+        .img img {
+            width: 350px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 0 15px #00ffff44;
+            transition: transform 0.3s;
+        }
+
+        .img img:hover {
+            transform: scale(1.05);
+        }
+
+        .button {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .button button {
+            background-color: #00bfff;
+            color: white;
+            border: none;
+            
+            padding: 10px 20px;
+            font-size: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 191, 255, 0.3);
+        }
+
+        .button button:hover {
+            background-color: #007aad;
+            transform: translateY(-3px);
+        }
+
+        .button button a {
+            color: white;
+            text-decoration: none;
+        }

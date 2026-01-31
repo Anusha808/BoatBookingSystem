@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>First Page</title>
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+    <div id="background-slideshow">
+        <header>
+            <nav>
+                <div class="logo">
+                    <h6>Boat Booking System</h6>
+                    
+                </div>
+                <div class="menu">
+                    <a href="javascript:void(0)" onclick="home()">Home</a>
+                    <a href="javascript:void(0)" onclick="about()">About Us</a>
+                    <a href="javascript:void(0)" onclick="service()">Services</a>
+                    <a href="javascript:void(0)" onclick="user()">User</a>
+                     <a href="javascript:void(0)" onclick="contact()">Contact</a>
+                    <a href="admin/index.php" onclick="admin()">Admin</a>
+                </div>
+            </nav>
+            <section class="h-txt">
+              <span>Home</span>
+                <h1> Welcome to Boat Booking</h1><br>
+            </section>
+            <div class="slider-container">
+                <div class="slider">
+                    <div class="slide active">
+                        <img src="image/img1.jpg" alt="Slide 1">
+                    </div>
+                    <div class="slide">
+                        <img src="image/img2.jpg" alt="Slide 2">
+                    </div>
+                    <div class="slide">
+                        <img src="image/img3.jpg" alt="Slide 3">
+                    </div>
+                    <div class="slide">
+                        <img src="image/img4.jpg" alt="Slide 4">
+                    </div>
+                    <div class="slide">
+                        <img src="image/img5.jpg" alt="Slide 5">
+                    </div>
+                </div>
+            </div>
+        </header>
+    </div>
+
+    <script>
+       function home() {
+      window.location.href = "home.html";
+    }
+    function about() {
+      window.location.href = "about.html";
+    }
+    function user() {
+      window.location.href = "user.html";
+    }
+    function service() {
+      window.location.href = "service.html";
+    }
+    function contact() {
+      window.location.href = "contact.html";
+    }
+    function admin() {
+      window.location.href = "admin.html";
+    }
+    function about1() {
+      window.location.href = "service.html";
+    }
+    </script>
+</body>
+</html>

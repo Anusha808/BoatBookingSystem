@@ -1,0 +1,221 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore Gujarat & Goa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom right, #dbefff, #a7d7c5);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: linear-gradient(to right, #0077b6, #023e8a);
+      color: white;
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 2.5rem;
+      font-weight: bold;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      animation: slideDown 1s ease-out;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background-color: rgba(2, 46, 46, 0.395);
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+      position: relative;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.2);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 16px;
+      max-height: 200px;
+      object-fit: cover;
+    }
+
+    .card h2 {
+      margin: 1rem 0 0.5rem;
+      color: rgba(0, 0, 0, 0.759);
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 1rem;
+      background-color: #0288d1;
+      color: white;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      font-size: 1rem;
+    }
+
+    .btn:hover {
+      background-color: #01579b;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 100;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(6px);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background-color: white;
+      padding: 2rem;
+      max-width: 600px;
+      border-radius: 14px;
+      text-align: center;
+      position: relative;
+      animation: zoomIn 0.3s ease;
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 1.5rem;
+      color: #333;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      background: #dbefff;
+      font-size: 1rem;
+      margin-top: 3rem;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin: 2rem auto;
+      padding: 10px 24px;
+      background-color: #023e8a;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background-color 0.3s;
+    }
+
+    .back-btn:hover {
+      background-color: #0077b6;
+    }
+
+    .back-container {
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header data-aos="fade-down">Explore Gujarat & Goa ✨</header>
+
+  <div class="container">
+    <div class="card" data-aos="fade-up">
+      <img src="imagess/image1.jpg" alt="Rann Utsav">
+      <h2>Gujarat</h2>
+      <p>Famous for the Rann of Kutch, Garba dance, rich heritage & spiritual landmarks. Land of lions and legends.</p>
+      <button class="btn" onclick="openModal('modalGujarat')">Learn More</button>
+    </div>
+
+    <div class="card" data-aos="fade-up" data-aos-delay="200">
+      <img src="imagess/image2.jpg" alt="Goa Beach">
+      <h2>Goa</h2>
+      <p>Tropical heaven with Portuguese charm, vibrant beaches, seafood delights, and world-famous festivals.</p>
+      <button class="btn" onclick="openModal('modalGoa')">Learn More</button>
+    </div>
+  </div>
+
+  <div id="modalGujarat" class="modal" onclick="outsideClick(event)">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modalGujarat')">&times;</span>
+      <h3>Gujarat Highlights</h3>
+      <p><strong>Culture:</strong> Garba, Rann Utsav, textile crafts, spiritual legacy.</p>
+      <p><strong>Famous Hotels:</strong> House of MG, Tent City, Taj Skyline, Gateway Gir Forest.</p>
+      <p><strong>Festivals:</strong> Navratri, Kite Festival, Rann Utsav.</p>
+    </div>
+  </div>
+
+  <div id="modalGoa" class="modal" onclick="outsideClick(event)">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modalGoa')">&times;</span>
+      <h3>Goa Highlights</h3>
+      <p><strong>Culture:</strong> Colonial churches, beaches, nightlife, music & yoga retreats.</p>
+      <p><strong>Famous Hotels:</strong> Taj Exotica, W Goa, Alila Diwa, Casa Anjuna.</p>
+      <p><strong>Festivals:</strong> Carnival, Sunburn, Feast of St. Francis Xavier, Shigmo.</p>
+    </div>
+  </div>
+
+  <div class="back-container">
+    <button class="back-btn" onclick="goBack()">🔙 Back</button>
+  </div>
+
+  <footer data-aos="fade-up">Made with ❤️ to celebrate India's coastal beauty and cultural richness.</footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init();
+
+    function openModal(id) {
+      document.getElementById(id).style.display = "flex";
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = "none";
+    }
+
+    function outsideClick(e) {
+      if (e.target.classList.contains("modal")) {
+        e.target.style.display = "none";
+      }
+    }
+
+    function goBack() {
+      window.history.back(); // or window.location.href = "service1.html";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore Kanyakumari & Vattakottai</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom right, #e0f7fa, #f1f8ff);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: linear-gradient(to right, #0288d1, #01579b);
+      color: white;
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 2.5rem;
+      font-weight: bold;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      animation: slideDown 1s ease-out;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background-color: #e3f2fd;
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.15);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 16px;
+      max-height: 200px;
+      object-fit: cover;
+    }
+
+    .card h2 {
+      margin: 1rem 0 0.5rem;
+      color: #0277bd;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 1rem;
+      background-color: #039be5;
+      color: white;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #01579b;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 100;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(6px);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background-color: white;
+      padding: 2rem;
+      max-width: 600px;
+      border-radius: 14px;
+      text-align: center;
+      position: relative;
+      animation: zoomIn 0.3s ease;
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 1.5rem;
+      color: #333;
+      cursor: pointer;
+    }
+
+    .back-btn-bottom {
+      display: block;
+      width: fit-content;
+      margin: 3rem auto 2rem;
+      padding: 10px 20px;
+      background-color: #ffffff;
+      color: #0277bd;
+      border: 2px solid #0277bd;
+      border-radius: 8px;
+      text-align: center;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .back-btn-bottom:hover {
+      background-color: #0277bd;
+      color: white;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      background: #e0f7fa;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header data-aos="fade-down">
+    Explore Kanyakumari & Vattakottai 🚤
+  </header>
+
+  <div class="container">
+    <div class="card" data-aos="fade-up">
+      <img src="imagess/image11.jpg" alt="Kanyakumari">
+      <h2>Kanyakumari</h2>
+      <p>India's southernmost tip, where the Bay of Bengal, Arabian Sea, and Indian Ocean meet. Known for its sunrise, Vivekananda Rock, and temples.</p>
+      <button class="btn" onclick="openModal('modalKanyakumari')">Learn More</button>
+    </div>
+
+    <div class="card" data-aos="fade-up" data-aos-delay="200">
+      <img src="imagess/image12.jpg" alt="Vattakottai Fort">
+      <h2>Vattakottai</h2>
+      <p>An 18th-century coastal fort near Kanyakumari, reachable by boat. A perfect blend of history, sea breeze, and scenic views.</p>
+      <button class="btn" onclick="openModal('modalVattakottai')">Learn More</button>
+    </div>
+  </div>
+
+  <!-- Back Button -->
+  <a href="javascript:history.back()" class="back-btn-bottom">← Go Back</a>
+
+  <!-- Kanyakumari Modal -->
+  <div id="modalKanyakumari" class="modal" onclick="outsideClick(event)">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modalKanyakumari')">&times;</span>
+      <h3>Kanyakumari Highlights</h3>
+      <p><strong>Attractions:</strong> Vivekananda Rock, Thiruvalluvar Statue, Kanyakumari Temple, Sunset Point.</p>
+      <p><strong>Activities:</strong> Sunrise watching, temple visits, boat rides to the rock memorial.</p>
+      <p><strong>Vibe:</strong> Spiritual, scenic, and culturally rich.</p>
+    </div>
+  </div>
+
+  <!-- Vattakottai Modal -->
+  <div id="modalVattakottai" class="modal" onclick="outsideClick(event)">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modalVattakottai')">&times;</span>
+      <h3>Vattakottai Highlights</h3>
+      <p><strong>History:</strong> Built by the Travancore kingdom in the 18th century. Used for coastal defense.</p>
+      <p><strong>Experience:</strong> Scenic boat ride from Kanyakumari, peaceful fort surrounded by sea.</p>
+      <p><strong>Perfect for:</strong> History buffs, photographers, and nature lovers.</p>
+    </div>
+  </div>
+
+  <footer data-aos="fade-up">Made with ❤️ to showcase South India's coastal gems.</footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init();
+
+    function openModal(id) {
+      document.getElementById(id).style.display = "flex";
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = "none";
+    }
+
+    function outsideClick(e) {
+      if (e.target.classList.contains("modal")) {
+        e.target.style.display = "none";
+      }
+    }
+  </script>
+</body>
+</html>

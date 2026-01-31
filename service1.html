@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Boat Booking Service</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background-color: #0c0c0c;
+      color: white;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 80px;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 40px;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .logo h6 {
+      font-size: 1.8rem;
+      color: #00ffff;
+      text-shadow: 0 0 10px #00ffff77;
+      margin: 0;
+    }
+
+    .menu a {
+      text-decoration: none;
+      color: white;
+      margin: 0 15px;
+      font-weight: bold;
+      font-size: 1rem;
+      position: relative;
+    }
+
+    .menu a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 0;
+      height: 2px;
+      background-color: #00ffff;
+      transition: width 0.3s;
+    }
+
+    .menu a:hover::after {
+      width: 100%;
+    }
+
+    .main-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      margin-top: 100px;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      max-width: 1000px;
+      padding: 20px;
+      width: 100%;
+    }
+
+    .card {
+      background-color: #121212;
+      padding: 15px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px #00ffff22;
+      text-align: center;
+    }
+
+    .card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.3s, filter 0.3s, border 0.2s;
+}
+
+.card img:hover {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+  border: 2px solid #00ffffaa;
+}
+
+.card img.clicked {
+  border: 3px solid #00ffff;
+  box-shadow: 0 0 15px #00ffff;
+}
+
+
+    .btn-group {
+      margin-top: 15px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-group button {
+      background-color: #00bfff;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0, 191, 255, 0.3);
+    }
+
+    .btn-group button:hover {
+      background-color: #007aad;
+      transform: translateY(-2px);
+    }
+
+    .btn-group button a {
+      color: white;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <div class="logo">
+        <h6>Boat Booking System</h6>
+      </div>
+      <div class="menu">
+        <a href="home.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="user.html">Services</a>
+        <a href="service.html">User</a>
+        <a href="contact.html">Contact</a>
+        <a href="admin/index.php">Admin</a>
+      </div>
+    </nav>
+  </header>
+<br><br><br>
+  <main class="main-wrapper">
+    <div class="container">
+      <div class="card">
+        <img src="images/img13.jpg" alt="Gujarat-Goa" onclick="img1()">
+        <div class="btn-group">
+          <button><a href="a.html">Gujarat-Goa</a></button>
+          <button onclick="msg()">1200 ₹</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="images/img19.jpg" alt="Mangalore-Karwar" onclick="img2()">
+        <div class="btn-group">
+          <button><a href="b.html">Mangalore-Karwar</a></button>
+          <button onclick="msg()">1100 ₹</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="images/img27.jpg" alt="Pondicherry-Odisha" onclick="img3()">
+        <div class="btn-group">
+          <button><a href="c.html">Pondicherry-Odisha</a></button>
+          <button onclick="msg()">1000 ₹</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="images/img26.jpg" alt="Mumbai-Kerala" onclick="img4()">
+        <div class="btn-group">
+          <button><a href="d.html">Mumbai-Kerala</a></button>
+          <button onclick="msg()">2500 ₹</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="images/img24.jpg" alt="Puri-Digha" onclick="img5()">
+        <div class="btn-group">
+          <button><a href="e.html">Puri-Digha</a></button>
+          <button onclick="msg()">1100 ₹</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="images/img28.jpg" alt="Kanyakumari-VT" onclick="img6()">
+        <div class="btn-group">
+          <button><a href="f.html">Kanyakumari-VT</a></button>
+          <button onclick="msg()">2500 ₹</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function msg() {
+      window.location.href = "user.html";
+    }
+    function img1() {
+      window.location.href = "F1.html";
+    }
+     function img2() {
+      window.location.href = "F2.html";
+    }
+     function img3() {
+      window.location.href = "F3.html";
+    }
+    function img4() {
+      window.location.href = "F4.html";
+    }
+    function img5() {
+      window.location.href = "F5.html";
+    }
+    function img6() {
+      window.location.href = "F6.html";
+    }
+    
+
+  </script>
+
+</body>
+</html>
